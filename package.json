@@ -1,0 +1,28 @@
+{
+  "name": "waldium-report",
+  "version": "1.0.0",
+  "description": "Waldium AI Search Visibility Report",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "scrape": "node test-site-text.js"
+  },
+  "keywords": [
+    "waldium",
+    "report"
+  ],
+  "author": "Waldium",
+  "license": "ISC",
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2",
+    "openai": "^6.8.1",
+    "puppeteer": "^24.29.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

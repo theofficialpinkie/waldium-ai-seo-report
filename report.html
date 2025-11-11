@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your AI Search Report | Waldium</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { 
+            background: #FAFAFA; 
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            background: #fff;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .report-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+        .section {
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .hero-section {
+            text-align: center;
+            padding: 32px 24px;
+            background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+            border: 1px solid #FECACA;
+        }
+        .hero-number {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+            color: #374151;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+        }
+        .opportunity-card {
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .opportunity-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .opportunity-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .stat {
+            font-size: 13px;
+            color: #374151;
+        }
+        .insight {
+            background: #F9FAFB;
+            border-left: 2px solid #3B82F6;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #6B7280;
+        }
+        .action-box {
+            background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+            border: 1px solid #BBF7D0;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+        }
+        .action-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .action-number {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .action-plan-compact {
+            list-style: none;
+            font-size: 13px;
+            text-align: left;
+            margin: 16px 0;
+        }
+        .action-plan-compact li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .action-plan-compact li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+        .btn {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .btn-primary {
+            background: #000;
+            color: #fff;
+            border: none;
+        }
+        .btn-secondary {
+            background: #fff;
+            color: #000;
+            border: 1px solid #E5E7EB;
+            margin-left: 8px;
+        }
+        .cta-section {
+            background: #F9FAFB;
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+        .cta-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .cta-text {
+            font-size: 13px;
+            color: #6B7280;
+            margin-bottom: 16px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #9CA3AF;
+        }
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div style="font-size: 18px; font-weight: 700;">WALDIUM</div>
+        </div>
+    </div>
+
+    <div class="report-container">
+        <!-- Hero -->
+        <div class="section hero-section">
+            <div style="font-size: 32px; margin-bottom: 8px;">🚨</div>
+            <div class="hero-number" id="totalMissed">0</div>
+            <div class="hero-subtitle">Monthly AI Searches You're Missing</div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="two-column">
+            <!-- Left: Opportunities -->
+            <div>
+                <div class="section">
+                    <div style="font-size: 12px; text-transform: uppercase; color: #6B7280; margin-bottom: 4px;">
+                        AI SEARCH OPPORTUNITY REPORT
+                    </div>
+                    <div style="font-size: 18px; font-weight: 600; margin-bottom: 16px;" id="companyName">
+                        for YourCompany
+                    </div>
+                    <p id="summary" style="font-size: 14px; color: #6B7280; line-height: 1.5;"></p>
+                </div>
+
+                <div class="section">
+                    <h2 style="font-size: 16px; font-weight: 600; margin-bottom: 16px;">🎯 3 Searches You Could Win</h2>
+                    <div id="opportunitiesContainer"></div>
+                </div>
+            </div>
+
+            <!-- Right: Total Opportunity & Action Plan -->
+            <div>
+                <div class="action-box">
+                    <div class="action-title">💰 Total Opportunity</div>
+                    <div class="action-number" id="totalOpportunity">0</div>
+                    <div style="font-size: 12px; color: #374151; margin-bottom: 12px;" id="totalSubtitle"></div>
+                    <div style="font-size: 12px; color: #6B7280;" id="breakdown"></div>
+                </div>
+
+                <div class="section" style="margin-top: 16px;">
+                    <h2 style="font-size: 14px; font-weight: 600; margin-bottom: 12px;">📋 Action Plan</h2>
+                    <ul class="action-plan-compact" id="actionPlanList"></ul>
+                </div>
+
+                <div class="cta-section" style="margin-top: 16px;">
+                    <div class="cta-title">🚀 Automate This</div>
+                    <p class="cta-text">Waldium handles GEO optimization automatically</p>
+                    <div style="margin-bottom: 16px;">
+                        <a href="https://waldium.com/signup" class="btn btn-primary">Sign Up</a>
+                        <a href="https://calendly.com/waldium/demo" class="btn btn-secondary">Book Demo</a>
+                    </div>
+                    <p id="nextStep" style="font-size: 12px; color: #6B7280; margin-top: 12px;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Powered by Waldium • waldium.com
+    </div>
+
+    <script>
+        // Load report data
+        const reportDataStr = sessionStorage.getItem('reportData');
+        if (!reportDataStr) {
+            window.location.href = 'index.html';
+        }
+
+        const data = JSON.parse(reportDataStr);
+
+        // Populate hero
+        document.getElementById('totalMissed').textContent = data.totalMissedSearches.toLocaleString();
+
+        // Populate title
+        document.getElementById('companyName').textContent = `for ${data.companyName}`;
+        document.getElementById('summary').textContent = data.summary;
+
+        // Populate opportunities
+        const container = document.getElementById('opportunitiesContainer');
+        data.opportunities.forEach((opp, i) => {
+            const card = document.createElement('div');
+            card.className = 'opportunity-card';
+            
+            const competitionEmoji = {
+                'Low': '⚡',
+                'Medium': '⚠️',
+                'High': '🔒'
+            }[opp.competition] || '⚡';
+            
+            card.innerHTML = `
+                <div class="opportunity-title">${i + 1}. "${opp.query}"</div>
+                <div class="opportunity-stats">
+                    <div class="stat">📊 ${opp.volume.toLocaleString()}/mo • ${competitionEmoji} ${opp.competition} (${opp.competitorsCount} cited)</div>
+                </div>
+                <div class="insight">
+                    💡 ${opp.whyWinnable}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Populate total opportunity
+        const total = data.totalOpportunity;
+        document.getElementById('totalOpportunity').textContent = total.monthlySearches.toLocaleString();
+        document.getElementById('totalSubtitle').textContent = `monthly = ${total.yearlySearches.toLocaleString()}/year`;
+        document.getElementById('breakdown').innerHTML = `
+            At 5% CTR:<br>
+            ~${total.estimatedMonthlyLeads}/mo • ~${total.estimatedYearlyLeads.toLocaleString()}/year
+        `;
+
+        // Populate action plan
+        const actionList = document.getElementById('actionPlanList');
+        data.actionPlan.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            actionList.appendChild(li);
+        });
+
+        // Next step
+        document.getElementById('nextStep').textContent = data.nextStep;
+    </script>
+</body>
+</html>

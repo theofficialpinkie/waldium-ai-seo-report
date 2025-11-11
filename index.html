@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Search Visibility Report | Waldium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Logo -->
+        <div class="logo">
+            <img src="logo.svg" alt="Waldium" height="32">
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>See how visible your product is in AI search</h1>
+            <p class="subtitle">
+                Get a free report showing where your product surfaces when developers ask AI for solutions, with actionable insights to improve discovery.
+            </p>
+        </div>
+
+        <!-- Form -->
+        <div class="form-card">
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="you@example.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Company Website</label>
+                    <input 
+                        type="text" 
+                        id="website" 
+                        name="website" 
+                        placeholder="yourcompany.com" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Get My Free Report
+                </button>
+
+                <p class="form-footer">
+                    ⚡ Takes 30 seconds • 100% free
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const website = document.getElementById('website').value.trim();
+            
+            // Validation
+            if (!email || !website) {
+                alert('Please fill in both fields.');
+                return;
+            }
+            
+            // Store in sessionStorage
+            sessionStorage.setItem('email', email);
+            sessionStorage.setItem('website', website);
+            
+            // Redirect to loading page
+            window.location.href = '/loading';
+        });
+    </script>
+</body>
+</html>
